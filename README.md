@@ -1,363 +1,74 @@
-\# EcoRest
+# EcoRest
 
+**Gestão de estoque de alimentos e redução de desperdício.**
 
+Projeto open source de portfólio desenvolvido por **Guilherme Braga Ferreira**, com aplicativo Android (React Native/Expo), interface web/PWA e API Node.js com SQLite.
 
-Sistema de gestão de estoque de alimentos e redução do desperdício para restaurantes, cozinhas profissionais e operações de hotelaria.
+> **Status: projeto concluído e arquivado para demonstração.** Não há serviço público de API mantido pelo autor, suporte garantido ou compromisso de atualizações. Quem desejar utilizar o sistema deve configurar e hospedar sua própria instância.
 
+## Funcionalidades
 
+- Cadastro, autenticação e recuperação de acesso.
+- Controle de produtos, quantidades, estoque mínimo e validade.
+- Registro de entradas, consumo e desperdício.
+- Alertas, histórico de movimentações e relatórios.
+- Exportação de CSV e relatórios.
+- Acesso por Android e interface web/PWA com o mesmo backend.
 
-\## Sobre o projeto
+## Tecnologias
 
+React Native, Expo, TypeScript, HTML, CSS, JavaScript, Node.js, SQLite, Docker, Nginx e GitHub Actions.
 
+## Estrutura
 
-O \*\*EcoRest\*\* é uma solução desenvolvida para auxiliar estabelecimentos alimentícios no controle de estoque, acompanhamento de validades e redução de perdas operacionais.
+- `ecorest-app/` — aplicativo, backend, PWA, testes e exemplos de implantação.
+- `ecorest-app/server/` — API HTTP e banco SQLite.
+- `ecorest-app/deploy/` — Docker Compose e configuração de referência.
+- `ecorest-site/` — código do site de apresentação.
+- `.github/workflows/` — integração contínua.
 
+## Como executar por conta própria
 
-
-A plataforma reúne funcionalidades de gestão e monitoramento, permitindo maior organização, eficiência e controle sobre o desperdício de alimentos.
-
-
-
-\## Funcionalidades
-
-
-
-\- Cadastro e gerenciamento de produtos.
-
-\- Controle de quantidades e estoque mínimo.
-
-\- Monitoramento de prazos de validade.
-
-\- Alertas de produtos próximos do vencimento.
-
-\- Registro de desperdícios e seus motivos.
-
-\- Histórico de movimentações.
-
-\- Relatórios e indicadores operacionais.
-
-\- Exportação de dados em CSV.
-
-\- Autenticação e recuperação de acesso.
-
-\- Separação de dados entre contas.
-
-\- Acesso por aplicativo e interface web.
-
-
-
-\## Estrutura do repositório
-
-
-
-```text
-
-EcoRest/
-
-├── .github/
-
-│   └── workflows/
-
-│       └── ci.yml
-
-├── ecorest-app/
-
-│   ├── assets/
-
-│   ├── deploy/
-
-│   ├── server/
-
-│   ├── src/
-
-│   ├── tests/
-
-│   ├── web/
-
-│   ├── App.tsx
-
-│   ├── app.json
-
-│   └── package.json
-
-├── ecorest-site/
-
-│   ├── assets/
-
-│   ├── index.html
-
-│   ├── script.js
-
-│   ├── config.js
-
-│   └── vercel.json
-
-├── .gitignore
-
-└── README.md
-
-```
-
-
-
-\## Tecnologias utilizadas
-
-
-
-\### Aplicativo
-
-\- React Native
-
-\- Expo
-
-\- TypeScript
-
-\- AsyncStorage
-
-
-
-\### Backend
-
-\- Node.js
-
-\- SQLite
-
-\- API HTTP
-
-
-
-\### Interface web
-
-\- HTML5
-
-\- CSS3
-
-\- JavaScript
-
-\- Progressive Web App (PWA)
-
-
-
-\### Infraestrutura
-
-\- Docker
-
-\- Nginx
-
-\- Vercel
-
-\- GitHub Actions
-
-
-
-\## Executando localmente
-
-
-
-\### Pré-requisitos
-
-
-
-\- Node.js 24
-
-\- npm
-
-\- Git
-
-\- Expo Go ou emulador Android para testes móveis
-
-
-
-\### Instalação
-
-
-
-Clone o repositório e acesse o diretório do aplicativo:
-
-
+Requisitos: Node.js 24 (ou versão compatível com `node:sqlite`), npm e Git.
 
 ```bash
-
-cd ecorest-app
-
+git clone https://github.com/GuiBragz/Ecorest.git
+cd Ecorest/ecorest-app
 npm ci
-
 ```
 
+Para iniciar o backend e a interface web localmente, consulte **[o guia técnico](ecorest-app/README.md)** e os arquivos `.env.example`. Configure segredos próprios e o caminho do banco. O backend serve a interface web e as rotas `/api`; em ambiente local, utiliza a porta 3340.
 
-
-Inicie o ambiente Expo:
-
-
+Para iniciar o app móvel:
 
 ```bash
-
 npx expo start
-
 ```
 
+**Importante:** o Android depende de uma API acessível. Configure `EXPO_PUBLIC_API_URL` com a URL do seu backend **antes de compilar seu próprio APK**. O código contém referências históricas aos domínios do autor, que devem ser substituídas na sua implantação. Para acesso remoto, utilize HTTPS e cuide da segurança, backups e privacidade dos dados.
 
+## Sobre o APK v3.0.0
 
-As configurações da API e do ambiente estão documentadas nos arquivos `.env.example`.
+O APK publicado na [release v3.0.0](https://github.com/GuiBragz/Ecorest/releases/tag/v3.0.0) é um **artefato histórico de demonstração**, não uma versão autônoma. Ele foi compilado para acessar `https://api.ecorest.guibraga.com.br`, cuja hospedagem foi descontinuada em dezembro de 2026. **Login, cadastro e operações de estoque desse APK não funcionarão sem aquela API.** Para utilizar o projeto, hospede seu próprio backend e gere uma nova compilação apontando para ele.
 
+O PWA também depende do backend; não há modo de operação offline para dados de estoque.
 
+## Testes
 
-Consulte o `ecorest-app/README.md` para instruções adicionais sobre o backend e a execução da aplicação.
-
-
-
-\## Testes e qualidade
-
-
-
-O EcoRest possui testes automatizados para validar funcionalidades importantes da API.
-
-
-
-Execute os comandos dentro de `ecorest-app/`:
-
-
-
-\### Verificação TypeScript
-
-
+Dentro de `ecorest-app/`:
 
 ```bash
-
-npx tsc --noEmit
-
-```
-
-
-
-\### Verificação sintática do servidor
-
-
-
-```bash
-
-node --check server/index.mjs
-
-```
-
-
-
-\### Testes automatizados
-
-
-
-```bash
-
 node --test tests/api.test.mjs
-
+node --check server/index.mjs
+npx tsc --noEmit
 ```
 
+Os testes automatizados não substituem uma revisão de segurança antes de utilizar dados reais. O projeto é fornecido como está, sem garantia.
 
+## Licença
 
-Os testes abrangem autenticação, isolamento de contas, movimentações, desperdícios, recuperação de acesso e segurança das exportações CSV.
+Distribuído sob a **[licença MIT](LICENSE)**. Você pode estudar, usar, modificar e redistribuir o código, mantendo o aviso de copyright e a licença.
 
+## Autor
 
-
-O repositório também possui um workflow de integração contínua em `.github/workflows/ci.yml`.
-
-
-
-\## Segurança
-
-
-
-O projeto adota práticas de segurança, incluindo:
-
-
-
-\- Autenticação de usuários.
-
-\- Isolamento de dados entre contas.
-
-\- Proteção de rotas autenticadas.
-
-\- Validação de entradas.
-
-\- Limitação de requisições em operações sensíveis.
-
-\- Proteção contra injeção de fórmulas nas exportações CSV.
-
-\- Separação entre arquivos de configuração e credenciais reais.
-
-
-
-Arquivos `.env`, bancos de dados, chaves privadas e outros dados sensíveis não devem ser enviados ao repositório.
-
-
-
-As dependências são acompanhadas por auditorias de segurança. A revisão de vulnerabilidades permanece como parte do processo de preparação para publicação.
-
-
-
-\## Site institucional
-
-
-
-O site institucional está localizado em `ecorest-site/`.
-
-
-
-Ele apresenta a proposta do EcoRest, suas funcionalidades e as opções de acesso ao sistema.
-
-
-
-A publicação do site é realizada separadamente do aplicativo, utilizando a Vercel.
-
-
-
-\## Distribuição Android
-
-
-
-A distribuição do aplicativo Android está planejada por meio de \*\*GitHub Releases\*\*, permitindo disponibilizar arquivos APK por versão.
-
-
-
-O botão de download do site será habilitado quando uma versão estiver disponível.
-
-
-
-\## Status do projeto
-
-
-
-\*\*Em desenvolvimento e validação.\*\*
-
-
-
-O aplicativo e a API já possuem testes automatizados, enquanto a infraestrutura e o processo de distribuição estão sendo preparados para publicação.
-
-
-
-\## Autoria
-
-
-
-\*\*Guilherme Braga Ferreira\*\*
-
-
-
-Desenvolvimento de software e tecnologia.
-
-
-
-\- Portfólio: https://guibraga.com.br
-
-\- Instagram profissional: \[@guibraga.tech](https://www.instagram.com/guibraga.tech)
-
-
-
-\## Licença
-
-
-
-Copyright © 2026 Guilherme Braga Ferreira.
-
-
-
-Todos os direitos reservados. O código-fonte não possui licença de código aberto concedida neste repositório.
+**Guilherme Braga Ferreira** — [Portfólio](https://guibraga.com.br) · [Instagram profissional](https://www.instagram.com/guibraga.tech)
