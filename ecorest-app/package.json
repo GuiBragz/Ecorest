@@ -1,0 +1,26 @@
+{
+  "name": "ecorest",
+  "version": "3.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "check": "tsc --noEmit",
+    "test:api": "node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "expo": "~58.0.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "expo-secure-store": "~58.0.3",
+    "expo-file-system": "~58.0.14",
+    "expo-print": "~58.0.9",
+    "expo-sharing": "~58.0.23"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,27 @@
+services:
+  ecorest-api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: ecorest-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: '3340'
+      DB_PATH: /data/ecorest.sqlite
+    volumes:
+      - ecorest_data:/data
+    networks:
+      - rede-interna
+    # Somente para diagnosticar na propria VM; nao publica na internet.
+    ports:
+      - "127.0.0.1:3340:3340"
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  ecorest_data:
+
+networks:
+  rede-interna:
+    external: true

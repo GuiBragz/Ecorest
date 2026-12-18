@@ -1,0 +1,13 @@
+{
+  "name": "ecorest-api",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test ../tests/api.test.mjs"
+  }
+}

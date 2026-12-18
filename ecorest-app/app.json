@@ -1,0 +1,25 @@
+{
+    "expo":  {
+                 "name":  "EcoRest",
+                 "slug":  "ecorest",
+                 "scheme":  "ecorest",
+                 "version":  "3.0.0",
+                 "orientation":  "portrait",
+                 "icon":  "./assets/icon.png",
+                 "userInterfaceStyle":  "light",
+                 "android":  {
+                                 "package":  "com.ecorest.estoque",
+                                 "versionCode":  3,
+                                 "adaptiveIcon":  {
+                                                      "foregroundImage":  "./assets/adaptive-icon.png",
+                                                      "backgroundColor":  "#f6faf5"
+                                                  }
+                             },
+                 "extra":  {
+                               "eas":  {
+                                           "projectId":  "b1b21e9d-f191-4aa1-a3c6-13b40ea1ade5"
+                                       }
+                           },
+                 "owner":  "guibragz"
+             }
+}

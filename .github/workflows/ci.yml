@@ -1,0 +1,37 @@
+name: EcoRest CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecorest-app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ecorest-app/package-lock.json
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: node --check server/index.mjs
+      - run: node --test tests/api.test.mjs
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f ecorest-site/index.html
+      - run: node --check ecorest-site/script.js
