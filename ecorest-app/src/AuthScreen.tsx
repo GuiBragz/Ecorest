@@ -6,6 +6,8 @@ type Mode = 'login' | 'register' | 'forgot' | 'reset';
 const GREEN = '#08764E';
 const DEEP = '#094D39';
 
+// Fluxos de autenticação e recuperação de acesso do Android.
+// As verificações de credenciais e códigos são feitas exclusivamente pela API.
 export default function AuthScreen({ onAuthenticated }: { onAuthenticated: (result: AuthResponse) => Promise<void> }) {
   const [mode, setMode] = useState<Mode>('login');
   const [name, setName] = useState('');

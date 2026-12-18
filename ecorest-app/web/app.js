@@ -1,4 +1,8 @@
-/* EcoRest Web/PWA. Sem dependencias de front-end; compartilha a API com o Android. */
+/* EcoRest Web/PWA: interface sem framework, com estado e renderização no navegador.
+ * Compartilha a API do Android; autenticação, isolamento entre contas e validações
+ * de negócio precisam continuar sendo aplicados no backend.
+ * A PWA não funciona offline para operações de estoque.
+ */
 (() => {
   'use strict';
   const KEY = 'ecorest-session-v3';

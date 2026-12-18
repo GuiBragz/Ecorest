@@ -8,14 +8,17 @@ export type RestaurantProfile = {
   operationType: 'Restaurante' | 'Hotel / Pousada' | 'Bar / Cafeteria' | 'Cozinha industrial' | 'Outros';
 };
 
-// Endpoint publico do EcoRest. A variavel EXPO_PUBLIC_API_URL pode sobrescrever
-// o endereco para desenvolvimento, mas o APK funciona mesmo sem ela no EAS.
-// Isso nao e uma chave secreta: a URL publica pode ser incorporada ao aplicativo.
+// Endereço histórico da API, desativada em dezembro de 2026.
+// Para utilizar ou redistribuir o aplicativo, configure EXPO_PUBLIC_API_URL
+// com seu próprio backend HTTPS e gere uma nova compilação Android.
+// EXPO_PUBLIC_* é incorporado ao aplicativo e não deve conter segredos.
 const DEFAULT_API_URL = 'https://api.ecorest.guibraga.com.br';
 const API_URL = ((process.env.EXPO_PUBLIC_API_URL || '').trim() || DEFAULT_API_URL).replace(/\/+$/, '');
 const TOKEN_KEY = 'ecorest-auth-session-v2';
 let memoryToken: string | null = null;
 
+// A sessão é persistida no armazenamento seguro do dispositivo e espelhada
+// em memória para evitar leituras repetidas durante as requisições.
 export const loadToken = async (): Promise<string | null> => {
   memoryToken = await SecureStore.getItemAsync(TOKEN_KEY);
   return memoryToken;
@@ -33,6 +36,8 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+// Cliente HTTP compartilhado: valida o esquema da URL, aplica timeout de 15 segundos,
+// injeta o token quando necessário e normaliza erros de rede e da API.
 export const request = async <T>(path: string, method = 'GET', body?: object, authenticated = true): Promise<T> => {
   if (!API_URL || !/^https:\/\//.test(API_URL) && !/^http:\/\/localhost(:\d+)?$/.test(API_URL)) {
     throw new ApiError(0, 'Endereço da API inválido. A conexão deve utilizar HTTPS.');

@@ -55,6 +55,8 @@ test("health check", async () => {
   assert.equal(r.data.ok, true);
 });
 
+// Teste de integração: protege o isolamento entre usuários e as operações críticas
+// de movimentação, perda e redefinição de acesso.
 test("registro, login, conta isolada, movimentos, desperdício e redefinição", async () => {
   let response = await call("/api/auth/register", "POST", {
     name: "Apresentadora",
@@ -285,6 +287,8 @@ test("conta demo pré-configurada, PWA e recuperação sem enumeração", async 
   assert.match(await response.text(), /ecorest-shell/);
 });
 
+// Regressão de segurança: exportações devem respeitar a sessão e neutralizar
+// entradas potencialmente interpretadas como fórmulas por planilhas.
 test("exportações CSV exigem autenticação, são separadas por conta e escapam fórmulas", async () => {
   const a = await call("/api/auth/login", "POST", {
     email: "demo@ecorest.test",

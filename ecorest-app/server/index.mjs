@@ -14,6 +14,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+// API monolítica: centraliza autenticação, regras de estoque, persistência SQLite e entrega da PWA.
+// A instância é auto-hospedada; não há backend público mantido pelo autor.
 const scrypt = promisify(scryptCallback);
 const PORT = Number(process.env.PORT || 3340);
 const DATA_PATH = process.env.DB_PATH || "./data/ecorest.sqlite";
@@ -61,6 +63,8 @@ const reasons = new Set([
   "Outros",
 ]);
 
+// O banco é persistente e utiliza WAL. Em backups, preserve também os arquivos -wal e -shm
+// ou gere um snapshot consistente pelo próprio SQLite antes de copiar os dados.
 mkdirSync(dirname(DATA_PATH), { recursive: true });
 const db = new DatabaseSync(DATA_PATH);
 export function closeDatabase() {
@@ -225,6 +229,8 @@ const safeText = (value, limit, label, required = false) => {
   if (v.length > limit || (required && !v)) fail(400, `${label} inválido.`);
   return v;
 };
+// Escapa células exportadas, inclusive valores que poderiam ser interpretados
+// como fórmulas por aplicativos de planilha.
 const csvCell = (v) => {
   let str = String(v ?? "");
   // Protege contra injecao de formula ao abrir planilhas.
@@ -261,6 +267,8 @@ const getState = (userId) => ({
       ?.has_demo_data,
   ),
 });
+// Agrupa alterações relacionadas em uma transação para impedir saldos parciais
+// quando uma operação de estoque ou perda falha.
 const inTransaction = (fn) => {
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -304,6 +312,8 @@ const sessionFor = (userId) => {
   return token;
 };
 const publicUser = (row) => ({ id: row.id, name: row.name, email: row.email });
+// A identidade é determinada pela sessão validada no servidor, nunca por um userId
+// fornecido no corpo da requisição. Consultas e alterações devem respeitar esse escopo.
 const getUser = (req) => {
   const match = /^Bearer (\S+)$/.exec(req.headers.authorization || "");
   if (!match) fail(401, "Entre na sua conta para continuar.");
@@ -316,6 +326,8 @@ const getUser = (req) => {
   return row;
 };
 const limits = new Map();
+// Limitador de requisições em memória: protege operações sensíveis em uma instância,
+// mas não é compartilhado entre réplicas e reinicia junto com o processo.
 const limit = (req, key, max, ms) => {
   const ip = String(
     req.headers["x-real-ip"] || req.socket.remoteAddress || "",
@@ -333,6 +345,8 @@ const limit = (req, key, max, ms) => {
   if (limits.size > 5000)
     for (const [id, x] of limits) if (x.until < now) limits.delete(id);
 };
+// O envio real de recuperação depende de credenciais Resend configuradas pelo operador.
+// Nunca exponha códigos de redefinição em logs públicos ou respostas de produção.
 const sendResetEmail = async (email, code) => {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.FROM_EMAIL;
@@ -472,6 +486,8 @@ const STATIC_TYPES = {
   "/icon-512.png": "image/png",
   "/apple-touch-icon.png": "image/png",
 };
+// Entrega somente os recursos da interface web previstos pelo servidor;
+// não use esta rotina para disponibilizar diretórios privados ou o banco SQLite.
 const serveStatic = (route, res) => {
   const requested = route === "/" ? "/index.html" : route;
   const mime = STATIC_TYPES[requested];
@@ -496,6 +512,8 @@ const serveStatic = (route, res) => {
   return true;
 };
 
+// Ponto central de roteamento HTTP. Preserve autenticação, validação e tratamento
+// de erros ao acrescentar novas rotas; operações de dados exigem contexto de usuário.
 export const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
   const route = url.pathname;

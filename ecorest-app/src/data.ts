@@ -35,6 +35,8 @@ export interface Movement {
   kind: 'entrada' | 'consumo';
   createdAt: string;
 }
+// Contrato de dados compartilhado entre as telas Android e as respostas da API.
+// O servidor é a fonte de verdade para quantidades, custos e movimentações.
 export interface Database {
   products: Product[];
   wastes: Waste[];
@@ -42,6 +44,8 @@ export interface Database {
   demo: boolean;
 }
 
+// Identificador auxiliar para dados locais/demonstração; não substitui IDs
+// criptograficamente seguros em operações de autenticação.
 export const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 export const money = (v: number) => `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const amount = (v: number) => v.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
@@ -53,6 +57,8 @@ export const dayString = (offset: number): string => {
   const year = d.getFullYear();
   return `${year}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+// Interpreta datas de validade em formato YYYY-MM-DD usando meio-dia local,
+// reduzindo ambiguidades de fuso na comparação por dias corridos.
 export const daysUntil = (date: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const d = new Date(`${date}T12:00:00`);
@@ -82,6 +88,7 @@ export const productEmoji = (name: string, category: Category) => {
   return '📦';
 };
 
+// Conjunto de dados fictícios destinado exclusivamente à demonstração da interface.
 export const demoDatabase = (): Database => ({
   demo: true,
   products: [

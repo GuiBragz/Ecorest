@@ -1,4 +1,7 @@
-/* O shell da PWA pode abrir offline; dados e operacoes NUNCA sao cacheados. */
+/* Service worker da PWA: somente arquivos estáticos podem ser armazenados.
+ * Requisições à API, sessões e informações de estoque nunca devem entrar no cache.
+ * Abrir o shell offline não significa que as operações de dados funcionem offline.
+ */
 const CACHE = 'ecorest-shell-v3-20261118';
 const STATIC = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/brand.png', '/logo-ecorest.png', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', event => {

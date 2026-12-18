@@ -14,6 +14,8 @@ import { api, Account, AuthResponse, ApiError, RestaurantProfile, clearToken, lo
 import { shareStockCsv, shareLossCsv, shareLossPdf } from './src/export';
 import AuthScreen from './src/AuthScreen';
 
+// Interface principal Android. Mantém o estado de navegação e coordena as ações
+// da API; cálculos persistentes e autorização permanecem sob responsabilidade do servidor.
 const GREEN = '#08764E';
 const DEEP = '#094D39';
 const MINT = '#E8F5EB';
@@ -98,6 +100,8 @@ function ProgressRow({ label, amountValue, max, subtitle }: { label: string; amo
   </View>;
 }
 
+// Componente raiz: inicialização de sessão, atualização do estoque e telas.
+// Não trate valores calculados apenas na interface como fonte de verdade.
 export default function App() {
   const [db, setDb] = useState<Database>(() => emptyDatabase());
   const [account, setAccount] = useState<Account | null>(null);
